@@ -55,15 +55,15 @@ for column in list_of_string:
     for var in range(len(f)):
       if pd.isna(f[column][var]) or f[column][var] == ' ':
         f.loc[var, column] = f[column].mode()[0]
-        f['is imputed']=f'True,{column} is imputed'
+        f['is imputed']=True
       else:
-        f['is imputed']='False'
+        f['is imputed']=False
             
 for column in list_of_nos:
   for var in range(len(a)):
     if pd.isna(f[column][var]) or f[column][var] == ' ':
        f.loc[var, column] = f[column].mean()
-       f.loc[var,'is imputed']=f'True,{column} is imputed'
+       f.loc[var,'is imputed']=True
     else:
-      f.loc[var,'is imputed']='False'
+      f.loc[var,'is imputed']=False
 print(f)
